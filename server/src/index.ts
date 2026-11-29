@@ -569,10 +569,6 @@ app.post("/api/mue/ajouter", async (req, res) => {
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`API démarrée sur le port ${PORT}`);
-});
-
 // ==========================================
 // ROUTES POUR LE CYCLE JOUR / NUIT
 // ==========================================
@@ -638,4 +634,61 @@ app.put("/api/parametres", async (req, res) => {
     console.error("Erreur mise à jour paramètres :", err);
     res.status(500).json({ error: "Erreur serveur." });
   }
+});
+
+// ==========================================
+// ROUTE CHANGEMENT DE MOT DE PASSE
+// ==========================================
+
+app.post("/api/auth/change-password", async (req, res) => {
+  const userId = getSessionUserId(req);
+  if (!userId) {
+    return res.status(401).json({ error: "Non connecté." });
+  }
+
+  const { currentPassword, newPassword } = req.body ?? {};
+
+  if (typeof currentPassword !== "string" || typeof newPassword !== "string" || !currentPassword || !newPassword) {
+    return res.status(400).json({ error: "Le mot de passe actuel et le nouveau mot de passe sont requis." });
+  }
+
+  if (newPassword.length < 8) {
+    return res.status(400).json({ error: "Le nouveau mot de passe doit contenir au moins 8 caractères." });
+  }
+
+  if (currentPassword === newPassword) {
+    return res.status(400).json({ error: "Le nouveau mot de passe doit être différent de l'ancien." });
+  }
+
+  try {
+    const userRes = await pool.query(
+      'SELECT "id_Ut", mdp FROM "Utilisateurs" WHERE "id_Ut" = $1',
+      [userId]
+    );
+    const user = userRes.rows[0];
+
+    if (!user) {
+      return res.status(404).json({ error: "Utilisateur introuvable." });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.mdp);
+    if (!isMatch) {
+      return res.status(401).json({ error: "Mot de passe actuel incorrect." });
+    }
+
+    const newHash = await bcrypt.hash(newPassword, 10);
+    await pool.query(
+      'UPDATE "Utilisateurs" SET mdp = $1 WHERE "id_Ut" = $2',
+      [newHash, userId]
+    );
+
+    res.json({ success: true, message: "Mot de passe mis à jour avec succès." });
+  } catch (err) {
+    console.error("Erreur changement mot de passe :", err);
+    res.status(500).json({ error: "Erreur serveur." });
+  }
+});
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`API démarrée sur le port ${PORT}`);
 });

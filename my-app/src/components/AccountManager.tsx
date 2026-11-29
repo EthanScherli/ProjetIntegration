@@ -15,6 +15,11 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
   const [newFamilyMember, setNewFamilyMember] = useState('');
   const [message, setMessage] = useState('');
 
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+
   const fetchUserAndFamily = async () => {
     try {
       const resUser = await fetch('/api/me');
@@ -30,6 +35,43 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
   useEffect(() => {
     fetchUserAndFamily();
   }, []);
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMessage('');
+
+    if (newPassword !== confirmPassword) {
+      setMessage("Erreur : la confirmation du mot de passe ne correspond pas.");
+      return;
+    }
+
+    setIsChangingPassword(true);
+    try {
+      const response = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPassword,
+          newPassword,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        setMessage(data.message ?? "Mot de passe mis à jour avec succès.");
+        setCurrentPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
+      } else {
+        setMessage(data.error ? `Erreur : ${data.error}` : "Erreur lors du changement de mot de passe.");
+      }
+    } catch (err) {
+      setMessage("Impossible de joindre le serveur.");
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
 
   const handleAddFamily = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,12 +143,20 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
 
   const isCurrentUserChef = familyMembers.some(m => m.pseudo === userInfo?.pseudo && m.isChef);
 
+  const inputStyle: React.CSSProperties = {
+    padding: '0.75rem',
+    borderRadius: '4px',
+    border: '1px solid var(--border)',
+    background: 'var(--surface-2)',
+    color: 'var(--text)',
+  };
+
   return (
     <div className="dashboard-container">
       <button className="link-button back-btn" style={{ marginTop: 0, marginBottom: '1rem' }} onClick={onClose}>
         ← Retour au vivarium
       </button>
-      
+
       <header className="screen-header">
         <h2>Gestion du compte</h2>
       </header>
@@ -120,6 +170,44 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
         ) : (
           <p className="empty-state">Chargement des informations...</p>
         )}
+      </div>
+
+      <div style={{ marginTop: '2rem' }}>
+        <span className="label">Changer de mot de passe</span>
+        <form onSubmit={handleChangePassword} className="dashboard-card bracket" style={{ marginTop: '0.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%' }}>
+            <input
+              type="password"
+              placeholder="Mot de passe actuel"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+              style={inputStyle}
+            />
+            <input
+              type="password"
+              placeholder="Nouveau mot de passe"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              autoComplete="new-password"
+              required
+              style={inputStyle}
+            />
+            <input
+              type="password"
+              placeholder="Confirmer le nouveau mot de passe"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              autoComplete="new-password"
+              required
+              style={inputStyle}
+            />
+            <button type="submit" className="btn" disabled={isChangingPassword}>
+              {isChangingPassword ? 'Mise à jour...' : 'Mettre à jour le mot de passe'}
+            </button>
+          </div>
+        </form>
       </div>
 
       {familyMembers.length > 0 && (
@@ -136,7 +224,7 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
                     <span className="user-badge" style={{ color: 'var(--text-muted)', borderColor: 'var(--border)' }}>Membre</span>
                   )}
                   {isCurrentUserChef && !member.isChef && (
-                    <button 
+                    <button
                       onClick={() => handleRemoveMember(member.pseudo)}
                       style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer', fontSize: '1.25rem', padding: '0 4px', lineHeight: 1 }}
                       title="Retirer ce membre"
@@ -174,7 +262,7 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
                 value={newFamilyMember}
                 onChange={(e) => setNewFamilyMember(e.target.value)}
                 required
-                style={{ padding: '0.75rem', borderRadius: '4px', border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+                style={inputStyle}
               />
               <button type="submit" className="btn">
                 Ajouter le membre
@@ -183,7 +271,7 @@ const AccountManager = ({ onClose }: AccountManagerProps) => {
           </form>
         </div>
       )}
-      
+
       {message && (
         <div className={`msg ${message.includes('Erreur') || message.includes('Impossible') ? 'msg-error' : 'msg-success'}`} style={{ marginTop: '1rem' }}>
           {message}
