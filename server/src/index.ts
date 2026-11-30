@@ -31,15 +31,26 @@ app.get("/api/db-check", async (_req, res) => {
 });
 
 app.get('/api/historique-images', async (req, res) => {
-  try {
+  const userId = getSessionUserId(req);
 
+  if (!userId) {
+    return res.status(401).json({ error: 'Non connecté.' });
+  }
+
+  const targetUserId = USER_ID;
+  if (Number(userId) !== targetUserId) {
+    return res.status(403).json({ error: 'Accès réservé à l’utilisateur autorisé.' });
+  }
+
+  try {
     const result = await pool.query(
         `SELECT id, date_creation, id_cam, nom_fichier, chemin_fichier, "id_Ut"
-       FROM "Historique"
-       ORDER BY date_creation DESC
-       LIMIT 10`
+         FROM "Historique"
+         WHERE "id_Ut" = $1
+         ORDER BY date_creation DESC
+           LIMIT 10`,
+        [userId]
     );
-
     res.json(result.rows);
   } catch (err) {
     console.error('Erreur SQL Historique :', err);
@@ -407,26 +418,22 @@ app.get("/api/donnees-capteurs/week", async (req, res) => {
   }
 });
 
-app.get("/api/historique-images", async (_req, res) => {
-  res.json([]);
-});
-
 app.get("/api/users", requireAdmin, async (_req, res) => {
   try {
     const result = await pool.query(
-      `select u."id_Ut", u.pseudo, u.mail, u.created_at, a."Admin_depuis"
-       from "Utilisateurs" u
-       left join "Admin" a on a."id_Ut" = u."id_Ut"
-       order by u.created_at desc`,
+        `select u."id_Ut", u.pseudo, u.mail, u.created_at, a."Admin_depuis"
+         from "Utilisateurs" u
+                left join "Admin" a on a."id_Ut" = u."id_Ut"
+         order by u.created_at desc`,
     );
     res.json(
-      result.rows.map((u) => ({
-        id: u.id_Ut,
-        pseudo: u.pseudo,
-        mail: u.mail,
-        createdAt: u.created_at,
-        isAdmin: u.Admin_depuis !== null,
-      })),
+        result.rows.map((u) => ({
+          id: u.id_Ut,
+          pseudo: u.pseudo,
+          mail: u.mail,
+          createdAt: u.created_at,
+          isAdmin: u.Admin_depuis !== null,
+        })),
     );
   } catch (err) {
     console.error(err);
