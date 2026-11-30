@@ -30,6 +30,27 @@ app.get("/api/db-check", async (_req, res) => {
   res.json(result.rows[0]);
 });
 
+async function hasCameraAccess(userId: string): Promise<boolean> {
+  const targetUserId = USER_ID || 14;
+
+  // 1. Le propriétaire (14) a toujours accès, même s'il n'a pas encore créé de famille
+  if (Number(userId) === targetUserId) {
+    return true;
+  }
+
+  // 2. Sinon, on vérifie s'il est dans la même famille que l'utilisateur 14
+  const result = await pool.query(
+      `SELECT 1
+     FROM "Famille" f1
+     JOIN "Famille" f2 ON f1."id_Famille" = f2."id_Famille"
+     WHERE f1."id_Ut" = $1 AND f2."id_Ut" = $2
+     LIMIT 1`,
+      [userId, targetUserId]
+  );
+
+  return (result.rowCount ?? 0) > 0;
+}
+
 app.get('/api/historique-images', async (req, res) => {
   const userId = getSessionUserId(req);
 
@@ -37,19 +58,21 @@ app.get('/api/historique-images', async (req, res) => {
     return res.status(401).json({ error: 'Non connecté.' });
   }
 
-  const targetUserId = USER_ID;
-  if (Number(userId) !== targetUserId) {
-    return res.status(403).json({ error: 'Accès réservé à l’utilisateur autorisé.' });
-  }
+  const targetUserId = USER_ID || 14;
 
   try {
+    const autorise = await hasCameraAccess(userId);
+    if (!autorise) {
+      return res.json([]);
+    }
+
     const result = await pool.query(
         `SELECT id, date_creation, id_cam, nom_fichier, chemin_fichier, "id_Ut"
-         FROM "Historique"
-         WHERE "id_Ut" = $1
-         ORDER BY date_creation DESC
-           LIMIT 10`,
-        [userId]
+       FROM "Historique"
+       WHERE "id_Ut" = $1
+       ORDER BY date_creation DESC
+       LIMIT 10`,
+        [targetUserId]
     );
     res.json(result.rows);
   } catch (err) {
@@ -58,15 +81,21 @@ app.get('/api/historique-images', async (req, res) => {
   }
 });
 
-app.get("/flux-cam", (req, res) => {
+app.get("/flux-cam", async (req, res) => {
   const userId = getSessionUserId(req);
 
   if (!userId) {
     return res.status(401).send("Non connecté.");
   }
 
-  if (!USER_ID || Number(userId) !== USER_ID) {
-    return res.status(403).send("Accès réservé à l'utilisateur autorisé.");
+  try {
+    const autorise = await hasCameraAccess(userId);
+    if (!autorise) {
+      return res.status(403).send("Accès réservé à l'utilisateur autorisé et sa famille.");
+    }
+  } catch (err) {
+    console.error("Erreur vérification famille caméra :", err);
+    return res.status(500).send("Erreur serveur.");
   }
 
   const camReq = http.get("http://172.18.0.1:8081/", (camRes) => {
