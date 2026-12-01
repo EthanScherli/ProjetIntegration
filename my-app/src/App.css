@@ -826,3 +826,242 @@
 .offline-banner .rec-dot {
   background: var(--warn);
 }
+
+.clips-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.clips-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  margin-right: -8px;
+  padding-right: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--surface-2);
+}
+
+.clips-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.clips-list::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+
+.clips-list::-webkit-scrollbar-thumb {
+  background: var(--accent);
+}
+
+.clips-list::-webkit-scrollbar-thumb:hover {
+  background: var(--live);
+}
+
+.clip-thumb {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clip-thumb:first-child {
+  border-top: none;
+}
+
+.clip-thumb:hover {
+  background: var(--surface-2);
+}
+
+.clip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.clip-cta {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--live);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.clip-thumb:hover .clip-cta,
+.clip-thumb:focus-visible .clip-cta {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .clip-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.clip-thumb:focus-visible {
+  outline: none;
+}
+
+.clip-thumb:focus-visible .clip-frame {
+  outline: 2px solid var(--live);
+  outline-offset: 2px;
+}
+
+.clip-frame {
+  flex: 0 0 45%;
+  max-width: 220px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.clip-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.clip-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--live);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease-out, background-color 0.2s;
+}
+
+.clip-play::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent var(--live);
+  transform: translate(-50%, -50%);
+}
+
+.clip-thumb:hover .clip-play {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.clip-duration {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--live);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.clip-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.clip-date {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.player {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(4px);
+  animation: enter 0.25s ease-out both;
+}
+
+.player > * {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.player-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-close {
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.player-close:hover {
+  border-color: var(--live);
+  color: var(--live);
+}
+
+.player-frame {
+  background: #000;
+  animation: none;
+}
+
+.player-frame video {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  background: #000;
+}
+
+.player-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.player-nav .btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  filter: none;
+}
+
+.player-nav .btn:disabled::after {
+  display: none;
+}

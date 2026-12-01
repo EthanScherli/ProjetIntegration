@@ -11,8 +11,7 @@ import {
 } from 'recharts';
 import AccountManager from './AccountManager';
 import SuiviMue from './suiviMue';
-
-const SUPABASE_STORAGE_URL = "https://eimlzbkakcjlletqxoks.supabase.co/storage/v1/object/public/clips";
+import Clips from './Clips';
 
 interface Capteur {
   id_mesure: number;
@@ -631,109 +630,7 @@ const Dashboard = () => {
 
         <SuiviMue canEdit={canEdit} />
 
-        {/* HISTORIQUE DES VIDÉOS */}
-        <div
-          className="dashboard-card bracket full-width"
-          style={{ marginTop: '20px' }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: '15px',
-            }}
-          >
-            <span className="label">
-              Historique des clips ({images.length}/10)
-            </span>
-
-            <span
-              style={{
-                fontSize: '0.8rem',
-                color: 'var(--text-muted)',
-              }}
-            >
-              10 derniers clips enregistrés
-            </span>
-          </div>
-
-          {images.length === 0 ? (
-            <span className="empty-state">
-              Aucun clip disponible
-            </span>
-          ) : (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-                gap: '15px',
-                maxHeight: '450px',
-                overflowY: 'auto',
-                width: '100%',
-              }}
-            >
-              {images.map((clip) => {
-                const videoUrl = `${SUPABASE_STORAGE_URL}/${clip.chemin_fichier}`;
-
-                return (
-                  <div
-                    key={clip.id}
-                    style={{
-                      backgroundColor: 'rgba(255,255,255,0.04)',
-                      borderRadius: '8px',
-                      border: '1px solid var(--border)',
-                      overflow: 'hidden',
-                    }}
-                  >
-                    <video
-                      controls
-                      preload="metadata"
-                      playsInline
-                      src={videoUrl}
-                      onError={(e) => {
-                        console.error(
-                          "Erreur lecture vidéo :",
-                          clip.nom_fichier,
-                          e.currentTarget.error
-                        );
-                      }}
-                      style={{
-                        display: 'block',
-                        width: '100%',
-                        height: '170px',
-                        objectFit: 'contain',
-                        backgroundColor: '#000',
-                      }}
-                    />
-
-                    <div style={{ padding: '10px' }}>
-                      <div
-                        style={{
-                          fontSize: '0.85rem',
-                          fontWeight: 600,
-                          color: 'var(--text)',
-                        }}
-                      >
-                        {clip.nom_fichier}
-                      </div>
-
-                      <div
-                        style={{
-                          fontSize: '0.75rem',
-                          color: 'var(--text-muted)',
-                          marginTop: '4px',
-                        }}
-                      >
-                        {new Date(clip.date_creation).toLocaleString('fr-BE')}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        <Clips clips={images} />
       </div>
     </div>
   );
