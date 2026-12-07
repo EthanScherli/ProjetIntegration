@@ -1,16 +1,19 @@
-
 services:
   web:
     image: nginx:alpine
     container_name: nginx-react
     restart: always
     ports:
-      - "127.0.0.1:8085:80"
+      - "80:80"
+      - "443:443"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ../my-app/dist:/var/www/html/my-app:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
     depends_on:
       - api
+
   api:
     build:
       context: ../server
@@ -22,10 +25,9 @@ services:
     expose:
       - "3000"
 
-  bind:
-    build: ./bind
-    container_name: bind9-service
-    restart: always
-    ports:
-      - "53:53/udp"
-      - "53:53/tcp"
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
