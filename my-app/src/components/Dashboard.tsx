@@ -66,6 +66,9 @@ const scoreConfort = (valeur: number, plage: Plage) => {
   return Math.max(0, 100 - (ecart / largeur) * 100);
 };
 
+const formatHHMM = (h: number, m: number) =>
+  `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+
 interface SensorCardProps {
   label: string;
   unite: string;
@@ -110,9 +113,11 @@ const Dashboard = () => {
   const [periode, setPeriode] = useState<'24h' | 'week'>('24h');
   const [camError, setCamError] = useState(false);
 
-  // États pour le cycle jour/nuit
+  // États pour le cycle jour/nuit (heures + minutes)
   const [heureLever, setHeureLever] = useState<number>(8);
+  const [minuteLever, setMinuteLever] = useState<number>(0);
   const [heureCoucher, setHeureCoucher] = useState<number>(20);
+  const [minuteCoucher, setMinuteCoucher] = useState<number>(0);
   const [paramMessage, setParamMessage] = useState('');
 
   // Vérification des droits utilisateur et récupération du pseudo au chargement
@@ -136,6 +141,11 @@ const Dashboard = () => {
 
   // Récupération des paramètres du cycle jour/nuit
   useEffect(() => {
+    const savedMinLever = Number(localStorage.getItem('cycle_min_lever') ?? 0);
+    const savedMinCoucher = Number(localStorage.getItem('cycle_min_coucher') ?? 0);
+    if (!Number.isNaN(savedMinLever)) setMinuteLever(savedMinLever);
+    if (!Number.isNaN(savedMinCoucher)) setMinuteCoucher(savedMinCoucher);
+
     const recupParametres = async () => {
       try {
         const res = await fetch('/api/parametres', { credentials: 'include' });
@@ -153,7 +163,7 @@ const Dashboard = () => {
     recupParametres();
   }, []);
 
-  // Sauvegarde du cycle jour/nuit
+  // Sauvegarde du cycle jour/nuit (envoie les heures entières attendues par l'API et garde les minutes)
   const handleSaveCycle = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -167,6 +177,8 @@ const Dashboard = () => {
         }),
       });
       if (!res.ok) throw new Error('Erreur sauvegarde');
+      localStorage.setItem('cycle_min_lever', String(minuteLever));
+      localStorage.setItem('cycle_min_coucher', String(minuteCoucher));
       setParamMessage('Cycle mis à jour avec succès !');
       setTimeout(() => setParamMessage(''), 3000);
     } catch (err) {
@@ -255,11 +267,15 @@ const Dashboard = () => {
     return <AccountManager onClose={() => setShowAccount(false)} />;
   }
 
-  const heureActuelle = new Date().getHours();
+  const maintenantDate = new Date();
+  const minutesActuelles = maintenantDate.getHours() * 60 + maintenantDate.getMinutes();
+  const minutesLever = heureLever * 60 + minuteLever;
+  const minutesCoucher = heureCoucher * 60 + minuteCoucher;
+
   const estJour =
-    heureLever < heureCoucher
-      ? heureActuelle >= heureLever && heureActuelle < heureCoucher
-      : heureActuelle >= heureLever || heureActuelle < heureCoucher;
+    minutesLever < minutesCoucher
+      ? minutesActuelles >= minutesLever && minutesActuelles < minutesCoucher
+      : minutesActuelles >= minutesLever || minutesActuelles < minutesCoucher;
 
   const plagesActuelles = getPlagesActuelles(estJour);
 
@@ -289,6 +305,17 @@ const Dashboard = () => {
     humidite: c.humidite,
     luminosite: c.luminosite,
   }));
+
+  const inputStyle: CSSProperties = {
+    width: '100%',
+    padding: '8px 6px',
+    background: 'var(--surface)',
+    border: '1px solid var(--border)',
+    borderRadius: '4px',
+    color: 'var(--text)',
+    textAlign: 'center',
+    fontWeight: 600,
+  };
 
   return (
     <div className="dashboard-container">
@@ -380,7 +407,7 @@ const Dashboard = () => {
           />
         </div>
 
-        {/* CARTE DE REGLAGE DU CYCLE JOUR / NUIT PLEINE LARGEUR */}
+        {/* CARTE DE REGLAGE DU CYCLE JOUR / NUIT À LA MINUTE PRÈS */}
         <div
           className="dashboard-card bracket full-width"
           style={{
@@ -392,7 +419,7 @@ const Dashboard = () => {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
             <span className="label">Cycle Jour / Nuit</span>
             <span className={`status ${estJour ? 'status-ok' : 'status-off'}`}>
-              {estJour ? 'JOUR' : 'NUIT'} · {String(heureLever).padStart(2, '0')}H-{String(heureCoucher).padStart(2, '0')}H
+              {estJour ? 'JOUR' : 'NUIT'} · {formatHHMM(heureLever, minuteLever)}-{formatHHMM(heureCoucher, minuteCoucher)}
             </span>
           </div>
 
@@ -403,16 +430,16 @@ const Dashboard = () => {
               flexWrap: 'wrap',
               alignItems: 'flex-end',
               justifyContent: 'space-between',
-              gap: '14px',
+              gap: '16px',
               width: '100%',
             }}
           >
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(120px, 180px))',
-                gap: '12px',
-                flex: '1 1 260px',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 220px))',
+                gap: '16px',
+                flex: '1 1 320px',
               }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -420,27 +447,31 @@ const Dashboard = () => {
                   htmlFor="heure-lever"
                   style={{ fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.04em' }}
                 >
-                  LEVER (0-23H)
+                  LEVER (HH:MM)
                 </label>
-                <input
-                  id="heure-lever"
-                  type="number"
-                  min="0"
-                  max="23"
-                  disabled={!canEdit}
-                  value={heureLever}
-                  onChange={(e) => setHeureLever(Number(e.target.value))}
-                  style={{
-                    width: '100%',
-                    padding: '8px 10px',
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                    borderRadius: '4px',
-                    color: 'var(--text)',
-                    textAlign: 'center',
-                    fontWeight: 600,
-                  }}
-                />
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: '4px' }}>
+                  <input
+                    id="heure-lever"
+                    type="number"
+                    min="0"
+                    max="23"
+                    disabled={!canEdit}
+                    value={heureLever}
+                    onChange={(e) => setHeureLever(Math.min(23, Math.max(0, Number(e.target.value))))}
+                    style={inputStyle}
+                  />
+                  <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>:</span>
+                  <input
+                    aria-label="Minutes de lever"
+                    type="number"
+                    min="0"
+                    max="59"
+                    disabled={!canEdit}
+                    value={minuteLever}
+                    onChange={(e) => setMinuteLever(Math.min(59, Math.max(0, Number(e.target.value))))}
+                    style={inputStyle}
+                  />
+                </div>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -448,27 +479,31 @@ const Dashboard = () => {
                   htmlFor="heure-coucher"
                   style={{ fontSize: '0.72rem', color: 'var(--text-muted)', letterSpacing: '0.04em' }}
                 >
-                  COUCHER (0-23H)
+                  COUCHER (HH:MM)
                 </label>
-                <input
-                  id="heure-coucher"
-                  type="number"
-                  min="0"
-                  max="23"
-                  disabled={!canEdit}
-                  value={heureCoucher}
-                  onChange={(e) => setHeureCoucher(Number(e.target.value))}
-                  style={{
-                    width: '100%',
-                    padding: '8px 10px',
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                    borderRadius: '4px',
-                    color: 'var(--text)',
-                    textAlign: 'center',
-                    fontWeight: 600,
-                  }}
-                />
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: '4px' }}>
+                  <input
+                    id="heure-coucher"
+                    type="number"
+                    min="0"
+                    max="23"
+                    disabled={!canEdit}
+                    value={heureCoucher}
+                    onChange={(e) => setHeureCoucher(Math.min(23, Math.max(0, Number(e.target.value))))}
+                    style={inputStyle}
+                  />
+                  <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>:</span>
+                  <input
+                    aria-label="Minutes de coucher"
+                    type="number"
+                    min="0"
+                    max="59"
+                    disabled={!canEdit}
+                    value={minuteCoucher}
+                    onChange={(e) => setMinuteCoucher(Math.min(59, Math.max(0, Number(e.target.value))))}
+                    style={inputStyle}
+                  />
+                </div>
               </div>
             </div>
 
