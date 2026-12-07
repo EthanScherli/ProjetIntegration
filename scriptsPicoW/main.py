@@ -13,9 +13,9 @@ RELAIS_CHAUFFAGE_PIN = 14
 LIGHT_SENSOR_PIN = 26
 DHT_PIN = 11
 
-# Les heures deviennent des variables modifiables dynamiquement via Supabase
-HEURE_LEVER = 8
-HEURE_COUCHER = 20
+# Horaires modifiables dynamiquement via Supabase (format "HH:MM", entier ou décimal)
+HEURE_LEVER = "08:00"
+HEURE_COUCHER = "20:00"
 SEUIL_LUMINOSITE_PCT = 40
 OFFSET_HEURES = 2
 INTERVALLE_VERIFICATION = 5
@@ -35,6 +35,50 @@ capteur_lumiere = machine.ADC(LIGHT_SENSOR_PIN)
 capteur_dht = dht.DHT11(machine.Pin(DHT_PIN))
 
 mode_auto = True
+
+
+def normaliser_hhmm(valeur, defaut_hhmm):
+    try:
+        if valeur is None:
+            return defaut_hhmm
+        if isinstance(valeur, (int, float)):
+            total_min = int(round(float(valeur) * 60)) % 1440
+            return "{:02d}:{:02d}".format(total_min // 60, total_min % 60)
+
+        texte = str(valeur).strip()
+        if ":" in texte:
+            parties = texte.split(":")
+            h = int(parties[0])
+            m = int(parties[1]) if len(parties) > 1 else 0
+            if 0 <= h <= 23 and 0 <= m <= 59:
+                return "{:02d}:{:02d}".format(h, m)
+        else:
+            total_min = int(round(float(texte) * 60)) % 1440
+            return "{:02d}:{:02d}".format(total_min // 60, total_min % 60)
+    except Exception:
+        pass
+    return defaut_hhmm
+
+
+def hhmm_en_minutes(hhmm, defaut_minutes):
+    normalise = normaliser_hhmm(hhmm, None)
+    if normalise is None:
+        return defaut_minutes
+    h, m = normalise.split(":")
+    return int(h) * 60 + int(m)
+
+
+def est_dans_cycle_jour(heure, minute, lever_hhmm, coucher_hhmm):
+    actuel = heure * 60 + minute
+    lever = hhmm_en_minutes(lever_hhmm, 8 * 60)
+    coucher = hhmm_en_minutes(coucher_hhmm, 20 * 60)
+
+    if lever == coucher:
+        return False
+    if lever < coucher:
+        return lever <= actuel < coucher
+    # Cas où la plage jour traverse minuit (ex. 22:00 -> 06:00)
+    return actuel >= lever or actuel < coucher
 
 
 def connect_wifi():
@@ -99,12 +143,12 @@ def recuperer_parametres_db():
         # Interroge la table Supabase "Parametres" filtrée par l'ID utilisateur
         url = f"{config.API_URL}/rest/v1/Parametres?id_Ut=eq.{config.ID_UT}&select=heure_lever,heure_coucher"
         res = urequests.get(url, headers=headers)
-        
+
         if res.status_code == 200:
             data = res.json()
             if len(data) > 0:
-                HEURE_LEVER = int(data[0].get('heure_lever', HEURE_LEVER))
-                HEURE_COUCHER = int(data[0].get('heure_coucher', HEURE_COUCHER))
+                HEURE_LEVER = normaliser_hhmm(data[0].get('heure_lever'), HEURE_LEVER)
+                HEURE_COUCHER = normaliser_hhmm(data[0].get('heure_coucher'), HEURE_COUCHER)
         res.close()
     except Exception as e:
         print("Erreur de récupération des paramètres :", e)
@@ -201,7 +245,7 @@ def main():
 
             lum_brute = capteur_lumiere.read_u16()
             lum_pourcentage = round(((65535 - lum_brute) / 65535) * 100, 1)
-            est_jour = HEURE_LEVER <= heure < HEURE_COUCHER
+            est_jour = est_dans_cycle_jour(heure, minute, HEURE_LEVER, HEURE_COUCHER)
 
             temp, hum = lire_dht()
 
@@ -238,7 +282,7 @@ def main():
                 elif not est_jour and lum_pourcentage > SEUIL_LUMINOSITE_PCT:
                     alerte_actuelle = "Trop lumineux la nuit"
 
-            print(f"[{heure:02d}:{minute:02d}] (Cycle {HEURE_LEVER}h-{HEURE_COUCHER}h) Auto: {mode_auto} | Relais: {relais.value()} | Lum: {lum_pourcentage}% | "
+            print(f"[{heure:02d}:{minute:02d}] (Cycle {HEURE_LEVER}-{HEURE_COUCHER}) Auto: {mode_auto} | Relais: {relais.value()} | Lum: {lum_pourcentage}% | "
                   f"Temp: {temp}°C | Hum: {hum}% | Chauffage: {'ON' if etat_chauffage else 'OFF'} | Alerte: {alerte_actuelle}")
 
             envoyer_donnees_db(temp, hum, lum_pourcentage, alerte_actuelle, relais.value(), mode_auto)
