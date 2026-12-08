@@ -77,7 +77,7 @@ body {
   transition: transform 0.4s ease-out;
 }
 
-.jungle-snake svg {
+.jungle-snake img {
   display: block;
   width: 100%;
   animation: breathe 6s ease-in-out infinite;

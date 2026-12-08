@@ -28,8 +28,6 @@ const genererLiane = (graine: number) => {
 
 const LIANES = [genererLiane(1), genererLiane(42)];
 
-const CORPS = 'M58 168 C18 128 62 102 100 100 S182 78 140 40';
-
 const Jungle = () => {
   const racineRef = useRef<HTMLDivElement>(null);
 
@@ -67,19 +65,7 @@ const Jungle = () => {
   return (
     <div className="jungle" ref={racineRef} aria-hidden="true">
       <div className="jungle-snake">
-        <svg viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="92" className="snake-ring" />
-          <circle cx="100" cy="100" r="84" className="snake-ring snake-ring-thin" />
-          <polygon points="63,163 53,173 74,184" className="snake-fill" />
-          <path d={CORPS} className="snake-body" />
-          <path d={CORPS} className="snake-scales" />
-          <g transform="translate(140 40) rotate(-138)">
-            <path d="M20 0 H30 L35 -4 M30 0 L35 4" className="snake-tongue" />
-            <path d="M-6 -8 C6 -11 18 -6 21 0 C18 6 6 11 -6 8 Z" className="snake-fill" />
-            <circle cx="11" cy="-4" r="1.6" className="snake-eye" />
-            <circle cx="11" cy="4" r="1.6" className="snake-eye" />
-          </g>
-        </svg>
+        <img src="/logoPython.svg" alt="logoSerpent" />
       </div>
 
       <div className="jungle-vines">
