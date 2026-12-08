@@ -37,6 +37,7 @@ const Login = ({ onLogin, onNavigateRegister }: LoginProps) => {
     
     <div className="panel bracket">
       <header className="screen-header">
+        <img className="login-logo" src="/favicon.svg" alt="" />
         <span className="screen-tag">// Identification requise</span>
         <h2>Vivarium</h2>
       </header>
