@@ -13,7 +13,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Vérifier la configuration Docker Compose
-        run: docker compose config --quiet
+        working-directory: server/server_web
+        run: |
+          touch ../server/.env
+          docker compose config --quiet
 
   cd:
     needs: ci
@@ -29,4 +32,8 @@ jobs:
           script: |
             cd /home/admin/ProjetIntegration
             git pull origin main
+            cd server/my-app
+            npm ci
+            npm run build
+            cd ../server_web
             docker compose up -d --build
