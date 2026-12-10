@@ -2,6 +2,7 @@
   max-width: 480px;
   margin: 0 auto;
   padding: 16px;
+  color: #000;
 }
 
 .bracket {
@@ -9,6 +10,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  color: #000;
 }
 
 .bracket::before,
@@ -38,13 +40,14 @@
 .screen-header {
   margin: 1.5rem 0 1rem;
   text-align: center;
+  color: #000;
 }
 
 .screen-tag {
   display: block;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
-  color: var(--live);
+  color: #000;
   text-transform: uppercase;
 }
 
@@ -52,20 +55,21 @@
   margin: 0.25rem 0 0;
   font-size: 2rem;
   line-height: 1.1;
+  color: #000;
 }
 
 .label {
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #000;
 }
 
 .btn {
   width: 100%;
   padding: 0.75rem;
   background: var(--accent);
-  color: var(--accent-text);
+  color: #000;
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   font: inherit;
@@ -77,6 +81,7 @@
 
 .btn:hover {
   filter: brightness(1.15);
+  color: #000;
 }
 
 .btn:focus-visible,
@@ -93,7 +98,7 @@
   padding: 0.5rem;
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: #000;
   font: inherit;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
@@ -102,7 +107,7 @@
 }
 
 .link-button:hover {
-  color: var(--live);
+  color: #000;
 }
 
 .msg {
@@ -111,21 +116,23 @@
   border-left: 3px solid;
   background: var(--surface-2);
   font-size: 0.9rem;
+  color: #000;
 }
 
 .msg-error {
   border-color: var(--danger);
-  color: var(--danger);
+  color: #000;
 }
 
 .msg-success {
   border-color: var(--live);
-  color: var(--live);
+  color: #000;
 }
 
 .panel {
   margin: 2rem 0 0;
   padding: 1.5rem;
+  color: #000;
 }
 
 .panel .screen-header {
@@ -142,7 +149,7 @@
 .panel input {
   padding: 0.7rem 0.75rem;
   background: var(--bg);
-  color: var(--text);
+  color: #000;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font: inherit;
@@ -158,23 +165,26 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  color: #000;
 }
 
 .comfort-value {
   font-family: var(--font-display);
   font-size: 2.5rem;
   line-height: 1;
-  color: var(--live);
+  color: #000;
 }
 
 .comfort-value small {
   font-size: 1.25rem;
+  color: #000;
 }
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  color: #000;
 }
 
 .dashboard-card {
@@ -183,6 +193,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  color: #000;
 }
 
 .dashboard-card.full-width {
@@ -192,18 +203,19 @@
 .sensor-value {
   font-size: 1.75rem;
   line-height: 1;
-  color: var(--live);
+  color: #000;
 }
 
 .sensor-value small {
   margin-left: 2px;
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: #000;
 }
 
 .gauge {
   display: flex;
   gap: 2px;
+  color: #000;
 }
 
 .gauge span {
@@ -221,18 +233,19 @@
 .status {
   font-size: 0.7rem;
   letter-spacing: 0.15em;
+  color: #000;
 }
 
 .status-ok {
-  color: var(--live);
+  color: #000;
 }
 
 .status-warn {
-  color: var(--warn);
+  color: #000;
 }
 
 .status-off {
-  color: var(--text-muted);
+  color: #000;
 }
 
 .cam-card {
@@ -241,15 +254,17 @@
     linear-gradient(var(--border), var(--border)) center / 1px 40% no-repeat,
     linear-gradient(var(--border), var(--border)) center / 40% 1px no-repeat,
     var(--surface);
+  color: #000;
 }
 
 .cam-card .label:last-child {
   text-align: right;
+  color: #000;
 }
 
 .empty-state {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #000;
 }
 
 .users-list {
@@ -259,10 +274,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  color: #000;
 }
 
 .user-card {
   padding: 12px 16px;
+  color: #000;
 }
 
 .user-card-header {
@@ -274,14 +291,14 @@
 
 .user-pseudo {
   font-size: 1.1rem;
-  color: var(--live);
+  color: #000;
 }
 
 .user-badge {
   padding: 1px 8px;
   border: 1px solid var(--warn);
   border-radius: var(--radius);
-  color: var(--warn);
+  color: #000;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -290,12 +307,13 @@
 .user-mail {
   margin-top: 4px;
   overflow-wrap: anywhere;
+  color: #000;
 }
 
 .user-date {
   margin-top: 4px;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #000;
 }
 
 .screen {
@@ -356,6 +374,7 @@
 .sensor-value,
 .comfort-value {
   animation: flash 0.8s ease-out;
+  color: #000;
 }
 
 .status.status-warn,
@@ -435,7 +454,7 @@
 
 @keyframes flash {
   from {
-    color: var(--text);
+    color: #000;
     text-shadow: 0 0 12px var(--live);
   }
 }
@@ -457,6 +476,7 @@
   margin-top: 10px;
   max-height: 200px;
   overflow-y: auto;
+  color: #000;
 }
 
 /* INTEGRATION DU GRAPHIQUE AU STYLE D'ORIGINE */
@@ -469,6 +489,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  color: #000;
 }
 
 .chart-header {
@@ -476,18 +497,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  color: #000;
 }
 
 .chart-header h2 {
   margin: 0;
-  color: var(--text);
+  color: #000;
   font-family: var(--font-display);
   font-size: 1.15rem;
 }
 
 .chart-description {
   margin: 4px 0 0;
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.78rem;
 }
 
@@ -501,17 +523,18 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  color: #000;
 }
 
 .chart-count-value {
-  color: var(--live);
+  color: #000;
   font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1;
 }
 
 .chart-count-label {
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.6rem;
   letter-spacing: 0.13em;
 }
@@ -523,10 +546,11 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
+  color: #000;
 }
 
 .chart-period-label {
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
 }
@@ -545,7 +569,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: calc(var(--radius) - 2px);
-  color: var(--text-muted);
+  color: #000;
   font: inherit;
   font-size: 0.7rem;
   cursor: pointer;
@@ -553,13 +577,13 @@
 }
 
 .chart-period-buttons button:hover {
-  color: var(--live);
+  color: #000;
   border-color: var(--border);
 }
 
 .chart-period-buttons button.active {
   background: var(--accent);
-  color: var(--accent-text);
+  color: #000;
   border-color: var(--accent);
 }
 
@@ -568,6 +592,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 16px;
+  color: #000;
 }
 
 .chart-stat {
@@ -578,28 +603,30 @@
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  color: #000;
 }
 
 .chart-stat-label {
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.58rem;
   letter-spacing: 0.08em;
 }
 
 .chart-stat-value {
-  color: var(--live);
+  color: #000;
   font-family: var(--font-display);
   font-size: 1.15rem;
   line-height: 1.2;
 }
 
-.humidity-value, .humidity-indicator { color: #65aaff; }
-.light-value, .light-indicator { color: #d4a6ff; }
-.temperature-indicator { color: var(--live); }
+.humidity-value, .humidity-indicator { color: #000; }
+.light-value, .light-indicator { color: #000; }
+.temperature-indicator { color: #000; }
 
 .chart-stat-indicator {
   font-size: 0.55rem;
   letter-spacing: 0.04em;
+  color: #000;
 }
 
 .chart-divider {
@@ -615,6 +642,7 @@
   height: 260px;
   margin-top: 6px;
   box-sizing: border-box;
+  color: #000;
 }
 
 .chart-empty {
@@ -625,22 +653,23 @@
   justify-content: center;
   gap: 10px;
   text-align: center;
+  color: #000;
 }
 
 .chart-empty-icon {
-  color: var(--live);
+  color: #000;
   font-size: 2.2rem;
   opacity: 0.7;
 }
 
 .chart-empty strong {
-  color: var(--text);
+  color: #000;
   font-size: 0.9rem;
 }
 
 .chart-empty span:last-child {
   max-width: 280px;
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.78rem;
   line-height: 1.5;
 }
@@ -653,7 +682,7 @@
   align-items: center;
   gap: 10px;
   border-top: 1px solid var(--border);
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.6rem;
   letter-spacing: 0.08em;
 }
@@ -696,6 +725,7 @@
   justify-content: flex-end;
   width: 100%;
   margin-bottom: 12px;
+  color: #000;
 }
 
 .account-btn {
@@ -704,7 +734,7 @@
   gap: 10px;
   padding: 10px 18px;
   background-color: var(--surface);
-  color: var(--text);
+  color: #000;
   border: 1px solid var(--border);
   border-left: 3px solid var(--live);
   border-radius: 2px;
@@ -721,7 +751,7 @@
 .account-btn:hover:not(:disabled) {
   background-color: var(--surface-2, rgba(255, 255, 255, 0.06));
   border-color: var(--live);
-  color: var(--live);
+  color: #000;
   transform: translateY(-1px);
 }
 
@@ -739,7 +769,7 @@
 }
 
 .account-btn .account-separator {
-  color: var(--text-muted);
+  color: #000;
   font-weight: 400;
 }
 
@@ -769,6 +799,7 @@
   gap: 1rem;
   margin-top: 1rem;
   align-items: flex-end;
+  color: #000;
 }
 
 .mue-form label {
@@ -776,13 +807,13 @@
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #000;
 }
 
 .mue-form input {
   padding: 0.55rem 0.75rem;
   background: var(--bg);
-  color: var(--text);
+  color: #000;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font: inherit;
@@ -802,7 +833,7 @@
   background: var(--surface-2);
   border: 1px solid var(--warn);
   border-radius: var(--radius);
-  color: var(--warn);
+  color: #000;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -815,10 +846,11 @@
 .offline-banner strong {
   font-weight: 400;
   font-size: 0.85rem;
+  color: #000;
 }
 
 .offline-banner span:not(.rec-dot) {
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
@@ -831,6 +863,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  color: #000;
 }
 
 .clips-list {
@@ -843,6 +876,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) var(--surface-2);
+  color: #000;
 }
 
 .clips-list::-webkit-scrollbar {
@@ -869,7 +903,7 @@
   background: none;
   border: none;
   border-top: 1px solid var(--border);
-  color: inherit;
+  color: #000;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -882,6 +916,7 @@
 
 .clip-thumb:hover {
   background: var(--surface-2);
+  color: #000;
 }
 
 .clip-info {
@@ -889,6 +924,7 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  color: #000;
 }
 
 .clip-cta {
@@ -896,7 +932,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--live);
+  color: #000;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.2s, transform 0.2s;
@@ -974,7 +1010,7 @@
   bottom: 6px;
   padding: 1px 6px;
   background: rgba(0, 0, 0, 0.65);
-  color: var(--live);
+  color: #000;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
@@ -984,7 +1020,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--text-muted);
+  color: #000;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -992,7 +1028,7 @@
 
 .clip-date {
   font-size: 0.95rem;
-  color: var(--text);
+  color: #000;
 }
 
 .player {
@@ -1007,6 +1043,7 @@
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(4px);
   animation: enter 0.25s ease-out both;
+  color: #000;
 }
 
 .player > * {
@@ -1019,6 +1056,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  color: #000;
 }
 
 .player-close {
@@ -1027,7 +1065,7 @@
   background: none;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: var(--text);
+  color: #000;
   font: inherit;
   font-size: 1.1rem;
   cursor: pointer;
@@ -1036,7 +1074,7 @@
 
 .player-close:hover {
   border-color: var(--live);
-  color: var(--live);
+  color: #000;
 }
 
 .player-frame {
