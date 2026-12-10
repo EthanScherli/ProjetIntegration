@@ -312,7 +312,7 @@ const Dashboard = () => {
     background: 'var(--surface)',
     border: '1px solid var(--border)',
     borderRadius: '4px',
-    color: 'var(--text)',
+    color: '#fff',
     textAlign: 'center',
     fontWeight: 600,
   };
@@ -336,7 +336,7 @@ const Dashboard = () => {
 
       <header className="screen-header">
         <span className="screen-tag">// Vivarium-01</span>
-        <h2 style={{ color: '#000' }}>Surveillance</h2>
+        <h2 style={{ color: '#fff' }}>Surveillance</h2>
       </header>
 
       {error && <div className="msg msg-error">{error}</div>}
@@ -414,11 +414,12 @@ const Dashboard = () => {
             display: 'flex',
             flexDirection: 'column',
             gap: '14px',
+            color: '#fff',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-            <span className="label">Cycle Jour / Nuit</span>
-            <span className={`status ${estJour ? 'status-ok' : 'status-off'}`}>
+            <span className="label" style={{ color: '#fff' }}>Cycle Jour / Nuit</span>
+            <span className={`status ${estJour ? 'status-ok' : 'status-off'}`} style={{ color: '#fff' }}>
               {estJour ? 'JOUR' : 'NUIT'} · {formatHHMM(heureLever, minuteLever)}-{formatHHMM(heureCoucher, minuteCoucher)}
             </span>
           </div>
@@ -432,6 +433,7 @@ const Dashboard = () => {
               justifyContent: 'space-between',
               gap: '16px',
               width: '100%',
+              color: '#fff',
             }}
           >
             <div
@@ -445,7 +447,7 @@ const Dashboard = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 <label
                   htmlFor="heure-lever"
-                  style={{ fontSize: '0.72rem', color: '#000', letterSpacing: '0.04em' }}
+                  style={{ fontSize: '0.72rem', color: '#fff', letterSpacing: '0.04em' }}
                 >
                   LEVER (HH:MM)
                 </label>
@@ -458,9 +460,9 @@ const Dashboard = () => {
                     disabled={!canEdit}
                     value={heureLever}
                     onChange={(e) => setHeureLever(Math.min(23, Math.max(0, Number(e.target.value))))}
-                    style={inputStyle}
+                    style={{ ...inputStyle, color: '#fff' }}
                   />
-                  <span style={{ color: '#000', fontWeight: 700 }}>:</span>
+                  <span style={{ color: '#fff', fontWeight: 700 }}>:</span>
                   <input
                     aria-label="Minutes de lever"
                     type="number"
@@ -469,7 +471,7 @@ const Dashboard = () => {
                     disabled={!canEdit}
                     value={minuteLever}
                     onChange={(e) => setMinuteLever(Math.min(59, Math.max(0, Number(e.target.value))))}
-                    style={inputStyle}
+                    style={{ ...inputStyle, color: '#fff' }}
                   />
                 </div>
               </div>
@@ -477,7 +479,7 @@ const Dashboard = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 <label
                   htmlFor="heure-coucher"
-                  style={{ fontSize: '0.72rem', color: '#000', letterSpacing: '0.04em' }}
+                  style={{ fontSize: '0.72rem', color: '#fff', letterSpacing: '0.04em' }}
                 >
                   COUCHER (HH:MM)
                 </label>
@@ -490,9 +492,9 @@ const Dashboard = () => {
                     disabled={!canEdit}
                     value={heureCoucher}
                     onChange={(e) => setHeureCoucher(Math.min(23, Math.max(0, Number(e.target.value))))}
-                    style={inputStyle}
+                    style={{ ...inputStyle, color: '#fff' }}
                   />
-                  <span style={{ color: '#000', fontWeight: 700 }}>:</span>
+                  <span style={{ color: '#fff', fontWeight: 700 }}>:</span>
                   <input
                     aria-label="Minutes de coucher"
                     type="number"
@@ -501,7 +503,7 @@ const Dashboard = () => {
                     disabled={!canEdit}
                     value={minuteCoucher}
                     onChange={(e) => setMinuteCoucher(Math.min(59, Math.max(0, Number(e.target.value))))}
-                    style={inputStyle}
+                    style={{ ...inputStyle, color: '#fff' }}
                   />
                 </div>
               </div>
@@ -520,13 +522,13 @@ const Dashboard = () => {
                 <span
                   style={{
                     fontSize: '0.75rem',
-                    color: paramMessage.includes('succès') ? '#22c55e' : '#ef4444',
+                    color: '#fff',
                   }}
                 >
                   {paramMessage}
                 </span>
               ) : (
-                <span style={{ fontSize: '0.72rem', color: '#000' }}>
+                <span style={{ fontSize: '0.72rem', color: '#fff' }}>
                   {canEdit ? 'Plage horaire active' : 'Lecture seule'}
                 </span>
               )}
@@ -538,7 +540,7 @@ const Dashboard = () => {
                   padding: '8px 16px',
                   background: 'var(--surface)',
                   border: '1px solid var(--border)',
-                  color: 'var(--text)',
+                  color: '#fff',
                   borderRadius: '4px',
                   cursor: canEdit ? 'pointer' : 'not-allowed',
                   opacity: canEdit ? 1 : 0.6,
@@ -555,7 +557,7 @@ const Dashboard = () => {
         <div className="climate-chart">
           <div className="chart-header">
             <div className="chart-title-group">
-              <h2 style={{ color: '#000' }}>
+              <h2 style={{ color: '#fff' }}>
                 <span className="chart-live-dot" />
                 Historique des données
               </h2>

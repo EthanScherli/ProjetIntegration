@@ -2,7 +2,7 @@
   max-width: 480px;
   margin: 0 auto;
   padding: 16px;
-  color: #000;
+  color: #fff;
 }
 
 .bracket {
@@ -10,7 +10,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
 }
 
 .bracket::before,
@@ -40,14 +40,14 @@
 .screen-header {
   margin: 1.5rem 0 1rem;
   text-align: center;
-  color: #000;
+  color: #fff;
 }
 
 .screen-tag {
   display: block;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
-  color: #000;
+  color: #fff;
   text-transform: uppercase;
 }
 
@@ -55,21 +55,21 @@
   margin: 0.25rem 0 0;
   font-size: 2rem;
   line-height: 1.1;
-  color: #000;
+  color: #fff;
 }
 
 .label {
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #000;
+  color: #fff;
 }
 
 .btn {
   width: 100%;
   padding: 0.75rem;
   background: var(--accent);
-  color: #000;
+  color: #fff;
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   font: inherit;
@@ -81,7 +81,7 @@
 
 .btn:hover {
   filter: brightness(1.15);
-  color: #000;
+  color: #fff;
 }
 
 .btn:focus-visible,
@@ -98,7 +98,7 @@
   padding: 0.5rem;
   background: none;
   border: none;
-  color: #000;
+  color: #fff;
   font: inherit;
   font-size: 0.85rem;
   letter-spacing: 0.1em;
@@ -107,7 +107,7 @@
 }
 
 .link-button:hover {
-  color: #000;
+  color: #fff;
 }
 
 .msg {
@@ -116,23 +116,23 @@
   border-left: 3px solid;
   background: var(--surface-2);
   font-size: 0.9rem;
-  color: #000;
+  color: #fff;
 }
 
 .msg-error {
   border-color: var(--danger);
-  color: #000;
+  color: #fff;
 }
 
 .msg-success {
   border-color: var(--live);
-  color: #000;
+  color: #fff;
 }
 
 .panel {
   margin: 2rem 0 0;
   padding: 1.5rem;
-  color: #000;
+  color: #fff;
 }
 
 .panel .screen-header {
@@ -149,7 +149,7 @@
 .panel input {
   padding: 0.7rem 0.75rem;
   background: var(--bg);
-  color: #000;
+  color: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font: inherit;
@@ -165,26 +165,26 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  color: #000;
+  color: #fff;
 }
 
 .comfort-value {
   font-family: var(--font-display);
   font-size: 2.5rem;
   line-height: 1;
-  color: #000;
+  color: #fff;
 }
 
 .comfort-value small {
   font-size: 1.25rem;
-  color: #000;
+  color: #fff;
 }
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  color: #000;
+  color: #fff;
 }
 
 .dashboard-card {
@@ -193,7 +193,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #000;
+  color: #fff;
 }
 
 .dashboard-card.full-width {
@@ -203,19 +203,19 @@
 .sensor-value {
   font-size: 1.75rem;
   line-height: 1;
-  color: #000;
+  color: #fff;
 }
 
 .sensor-value small {
   margin-left: 2px;
   font-size: 0.9rem;
-  color: #000;
+  color: #fff;
 }
 
 .gauge {
   display: flex;
   gap: 2px;
-  color: #000;
+  color: #fff;
 }
 
 .gauge span {
@@ -233,19 +233,19 @@
 .status {
   font-size: 0.7rem;
   letter-spacing: 0.15em;
-  color: #000;
+  color: #fff;
 }
 
 .status-ok {
-  color: #000;
+  color: #fff;
 }
 
 .status-warn {
-  color: #000;
+  color: #fff;
 }
 
 .status-off {
-  color: #000;
+  color: #fff;
 }
 
 .cam-card {
@@ -254,17 +254,17 @@
     linear-gradient(var(--border), var(--border)) center / 1px 40% no-repeat,
     linear-gradient(var(--border), var(--border)) center / 40% 1px no-repeat,
     var(--surface);
-  color: #000;
+  color: #fff;
 }
 
 .cam-card .label:last-child {
   text-align: right;
-  color: #000;
+  color: #fff;
 }
 
 .empty-state {
   font-size: 0.8rem;
-  color: #000;
+  color: #fff;
 }
 
 .users-list {
@@ -274,12 +274,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  color: #000;
+  color: #fff;
 }
 
 .user-card {
   padding: 12px 16px;
-  color: #000;
+  color: #fff;
 }
 
 .user-card-header {
@@ -291,14 +291,14 @@
 
 .user-pseudo {
   font-size: 1.1rem;
-  color: #000;
+  color: #fff;
 }
 
 .user-badge {
   padding: 1px 8px;
   border: 1px solid var(--warn);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -307,13 +307,13 @@
 .user-mail {
   margin-top: 4px;
   overflow-wrap: anywhere;
-  color: #000;
+  color: #fff;
 }
 
 .user-date {
   margin-top: 4px;
   font-size: 0.8rem;
-  color: #000;
+  color: #fff;
 }
 
 .screen {
@@ -374,7 +374,7 @@
 .sensor-value,
 .comfort-value {
   animation: flash 0.8s ease-out;
-  color: #000;
+  color: #fff;
 }
 
 .status.status-warn,
@@ -454,7 +454,7 @@
 
 @keyframes flash {
   from {
-    color: #000;
+    color: #fff;
     text-shadow: 0 0 12px var(--live);
   }
 }
@@ -476,7 +476,7 @@
   margin-top: 10px;
   max-height: 200px;
   overflow-y: auto;
-  color: #000;
+  color: #fff;
 }
 
 /* INTEGRATION DU GRAPHIQUE AU STYLE D'ORIGINE */
@@ -489,7 +489,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
 }
 
 .chart-header {
@@ -497,19 +497,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #000;
+  color: #fff;
 }
 
 .chart-header h2 {
   margin: 0;
-  color: #000;
+  color: #fff;
   font-family: var(--font-display);
   font-size: 1.15rem;
 }
 
 .chart-description {
   margin: 4px 0 0;
-  color: #000;
+  color: #fff;
   font-size: 0.78rem;
 }
 
@@ -523,18 +523,18 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
 }
 
 .chart-count-value {
-  color: #000;
+  color: #fff;
   font-family: var(--font-display);
   font-size: 1.25rem;
   line-height: 1;
 }
 
 .chart-count-label {
-  color: #000;
+  color: #fff;
   font-size: 0.6rem;
   letter-spacing: 0.13em;
 }
@@ -546,11 +546,11 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  color: #000;
+  color: #fff;
 }
 
 .chart-period-label {
-  color: #000;
+  color: #fff;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
 }
@@ -569,7 +569,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: calc(var(--radius) - 2px);
-  color: #000;
+  color: #fff;
   font: inherit;
   font-size: 0.7rem;
   cursor: pointer;
@@ -577,13 +577,13 @@
 }
 
 .chart-period-buttons button:hover {
-  color: #000;
+  color: #fff;
   border-color: var(--border);
 }
 
 .chart-period-buttons button.active {
   background: var(--accent);
-  color: #000;
+  color: #fff;
   border-color: var(--accent);
 }
 
@@ -592,7 +592,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 16px;
-  color: #000;
+  color: #fff;
 }
 
 .chart-stat {
@@ -603,30 +603,30 @@
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
 }
 
 .chart-stat-label {
-  color: #000;
+  color: #fff;
   font-size: 0.58rem;
   letter-spacing: 0.08em;
 }
 
 .chart-stat-value {
-  color: #000;
+  color: #fff;
   font-family: var(--font-display);
   font-size: 1.15rem;
   line-height: 1.2;
 }
 
-.humidity-value, .humidity-indicator { color: #000; }
-.light-value, .light-indicator { color: #000; }
-.temperature-indicator { color: #000; }
+.humidity-value, .humidity-indicator { color: #fff; }
+.light-value, .light-indicator { color: #fff; }
+.temperature-indicator { color: #fff; }
 
 .chart-stat-indicator {
   font-size: 0.55rem;
   letter-spacing: 0.04em;
-  color: #000;
+  color: #fff;
 }
 
 .chart-divider {
@@ -642,7 +642,7 @@
   height: 260px;
   margin-top: 6px;
   box-sizing: border-box;
-  color: #000;
+  color: #fff;
 }
 
 .chart-empty {
@@ -653,23 +653,23 @@
   justify-content: center;
   gap: 10px;
   text-align: center;
-  color: #000;
+  color: #fff;
 }
 
 .chart-empty-icon {
-  color: #000;
+  color: #fff;
   font-size: 2.2rem;
   opacity: 0.7;
 }
 
 .chart-empty strong {
-  color: #000;
+  color: #fff;
   font-size: 0.9rem;
 }
 
 .chart-empty span:last-child {
   max-width: 280px;
-  color: #000;
+  color: #fff;
   font-size: 0.78rem;
   line-height: 1.5;
 }
@@ -682,7 +682,7 @@
   align-items: center;
   gap: 10px;
   border-top: 1px solid var(--border);
-  color: #000;
+  color: #fff;
   font-size: 0.6rem;
   letter-spacing: 0.08em;
 }
@@ -725,7 +725,7 @@
   justify-content: flex-end;
   width: 100%;
   margin-bottom: 12px;
-  color: #000;
+  color: #fff;
 }
 
 .account-btn {
@@ -734,7 +734,7 @@
   gap: 10px;
   padding: 10px 18px;
   background-color: var(--surface);
-  color: #000;
+  color: #fff;
   border: 1px solid var(--border);
   border-left: 3px solid var(--live);
   border-radius: 2px;
@@ -751,7 +751,7 @@
 .account-btn:hover:not(:disabled) {
   background-color: var(--surface-2, rgba(255, 255, 255, 0.06));
   border-color: var(--live);
-  color: #000;
+  color: #fff;
   transform: translateY(-1px);
 }
 
@@ -769,7 +769,7 @@
 }
 
 .account-btn .account-separator {
-  color: #000;
+  color: #fff;
   font-weight: 400;
 }
 
@@ -799,7 +799,7 @@
   gap: 1rem;
   margin-top: 1rem;
   align-items: flex-end;
-  color: #000;
+  color: #fff;
 }
 
 .mue-form label {
@@ -807,13 +807,13 @@
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.8rem;
-  color: #000;
+  color: #fff;
 }
 
 .mue-form input {
   padding: 0.55rem 0.75rem;
   background: var(--bg);
-  color: #000;
+  color: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font: inherit;
@@ -833,7 +833,7 @@
   background: var(--surface-2);
   border: 1px solid var(--warn);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -846,11 +846,11 @@
 .offline-banner strong {
   font-weight: 400;
   font-size: 0.85rem;
-  color: #000;
+  color: #fff;
 }
 
 .offline-banner span:not(.rec-dot) {
-  color: #000;
+  color: #fff;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
@@ -863,7 +863,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  color: #000;
+  color: #fff;
 }
 
 .clips-list {
@@ -876,7 +876,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) var(--surface-2);
-  color: #000;
+  color: #fff;
 }
 
 .clips-list::-webkit-scrollbar {
@@ -903,7 +903,7 @@
   background: none;
   border: none;
   border-top: 1px solid var(--border);
-  color: #000;
+  color: #fff;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -916,7 +916,7 @@
 
 .clip-thumb:hover {
   background: var(--surface-2);
-  color: #000;
+  color: #fff;
 }
 
 .clip-info {
@@ -924,7 +924,7 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  color: #000;
+  color: #fff;
 }
 
 .clip-cta {
@@ -932,7 +932,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #000;
+  color: #fff;
   opacity: 0;
   transform: translateX(-4px);
   transition: opacity 0.2s, transform 0.2s;
@@ -1010,7 +1010,7 @@
   bottom: 6px;
   padding: 1px 6px;
   background: rgba(0, 0, 0, 0.65);
-  color: #000;
+  color: #fff;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
@@ -1020,7 +1020,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: #000;
+  color: #fff;
   font-size: 0.7rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -1028,7 +1028,7 @@
 
 .clip-date {
   font-size: 0.95rem;
-  color: #000;
+  color: #fff;
 }
 
 .player {
@@ -1043,7 +1043,7 @@
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(4px);
   animation: enter 0.25s ease-out both;
-  color: #000;
+  color: #fff;
 }
 
 .player > * {
@@ -1056,7 +1056,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #000;
+  color: #fff;
 }
 
 .player-close {
@@ -1065,7 +1065,7 @@
   background: none;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: #000;
+  color: #fff;
   font: inherit;
   font-size: 1.1rem;
   cursor: pointer;
@@ -1074,7 +1074,7 @@
 
 .player-close:hover {
   border-color: var(--live);
-  color: #000;
+  color: #fff;
 }
 
 .player-frame {
