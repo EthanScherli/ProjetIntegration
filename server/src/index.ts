@@ -389,7 +389,6 @@ app.get("/api/family/members", async (req, res) => {
 
 
 app.get("/api/donnees-capteurs/24h", async (req, res) => {
-
   const userId = getSessionUserId(req);
 
   if (!userId) {
@@ -398,20 +397,19 @@ app.get("/api/donnees-capteurs/24h", async (req, res) => {
 
   try {
     const result = await pool.query(`
-      SELECT temperature, luminosite, humidite, created_at
-      FROM "Donnees_Capteurs" as dc
-      JOIN "Famille" as f ON dc."id_Ut" = f."id_Ut" 
-      WHERE f."id_Famille" = (
-        SELECT "id_Famille"
-        FROM "Famille"
-        WHERE "id_Ut" = $1      
-      )
-      AND created_at >= NOW() - INTERVAL '24 hours'
-      ORDER BY created_at ASC
+      SELECT DISTINCT dc.temperature, dc.luminosite, dc.humidite, dc.created_at
+      FROM "Donnees_Capteurs" AS dc
+      LEFT JOIN "Famille" AS f_capteur ON dc."id_Ut" = f_capteur."id_Ut"
+      LEFT JOIN "Famille" AS f_user ON f_user."id_Ut" = $1
+      WHERE dc.created_at >= NOW() - INTERVAL '24 hours'
+        AND (
+          (f_user."id_Famille" IS NOT NULL AND f_capteur."id_Famille" = f_user."id_Famille")
+          OR (f_user."id_Famille" IS NULL AND dc."id_Ut" = $1)
+        )
+      ORDER BY dc.created_at ASC
     `, [userId]);
 
     res.json(result.rows);
-
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Erreur serveur." });
@@ -427,20 +425,19 @@ app.get("/api/donnees-capteurs/week", async (req, res) => {
 
   try {
     const result = await pool.query(`
-      SELECT temperature, luminosite, humidite, created_at
-      FROM "Donnees_Capteurs" as dc
-      JOIN "Famille" as f ON dc."id_Ut" = f."id_Ut" 
-      WHERE f."id_Famille" = (
-        SELECT "id_Famille"
-        FROM "Famille"
-        WHERE "id_Ut" = $1      
-      )
-      AND created_at >= NOW() - INTERVAL '7 days'
-      ORDER BY created_at ASC
+      SELECT DISTINCT dc.temperature, dc.luminosite, dc.humidite, dc.created_at
+      FROM "Donnees_Capteurs" AS dc
+      LEFT JOIN "Famille" AS f_capteur ON dc."id_Ut" = f_capteur."id_Ut"
+      LEFT JOIN "Famille" AS f_user ON f_user."id_Ut" = $1
+      WHERE dc.created_at >= NOW() - INTERVAL '7 days'
+        AND (
+          (f_user."id_Famille" IS NOT NULL AND f_capteur."id_Famille" = f_user."id_Famille")
+          OR (f_user."id_Famille" IS NULL AND dc."id_Ut" = $1)
+        )
+      ORDER BY dc.created_at ASC
     `, [userId]);
 
     res.json(result.rows);
-
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Erreur serveur." });

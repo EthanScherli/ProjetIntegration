@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   server: {
     proxy: { '/api': 'http://localhost:3000' },
+    allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app']
   },
   preview: {
     proxy: { '/api': 'http://localhost:3000' },
