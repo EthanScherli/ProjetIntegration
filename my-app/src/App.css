@@ -1112,3 +1112,10 @@
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--live) 25%, transparent));
   animation: enter 0.5s ease-out both, breathe 6s ease-in-out 0.5s infinite;
 }
+
+@media (max-width: 600px) {
+  .climate-chart .recharts-tooltip-wrapper {
+    max-width: 175px !important;
+    white-space: normal;
+  }
+}

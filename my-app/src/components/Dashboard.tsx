@@ -112,6 +112,9 @@ const Dashboard = () => {
   const [canEdit, setCanEdit] = useState(true);
   const [periode, setPeriode] = useState<'24h' | 'week'>('24h');
   const [camError, setCamError] = useState(false);
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 600 : false
+  );
 
   // États pour le cycle jour/nuit (heures + minutes)
   const [heureLever, setHeureLever] = useState<number>(8);
@@ -119,6 +122,12 @@ const Dashboard = () => {
   const [heureCoucher, setHeureCoucher] = useState<number>(20);
   const [minuteCoucher, setMinuteCoucher] = useState<number>(0);
   const [paramMessage, setParamMessage] = useState('');
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 600);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Vérification des droits utilisateur et récupération du pseudo au chargement
   useEffect(() => {
@@ -617,11 +626,27 @@ const Dashboard = () => {
                   />
                   <YAxis stroke="var(--text-muted)" />
                   <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'var(--surface)',
-                      borderColor: 'var(--border)',
-                      color: 'var(--text)',
-                    }}
+                    wrapperStyle={
+                      isMobile
+                        ? { maxWidth: '175px', pointerEvents: 'none' }
+                        : undefined
+                    }
+                    contentStyle={
+                      isMobile
+                        ? {
+                            backgroundColor: 'var(--surface)',
+                            borderColor: 'var(--border)',
+                            color: 'var(--text)',
+                            fontSize: '0.7rem',
+                            padding: '6px 8px',
+                            lineHeight: 1.35,
+                          }
+                        : {
+                            backgroundColor: 'var(--surface)',
+                            borderColor: 'var(--border)',
+                            color: 'var(--text)',
+                          }
+                    }
                     labelFormatter={(timestamp) =>
                       new Date(Number(timestamp)).toLocaleString('fr-BE')
                     }
