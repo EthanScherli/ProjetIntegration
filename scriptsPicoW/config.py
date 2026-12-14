@@ -6,3 +6,6 @@ PARTAGE_WIFI_PASSWORD = 'mdp du wifi'
 API_URL = 'url de la db'
 API_KEY = 'cle de la db'
 ID_UT = 14
+
+TAPO_ON_URL = 'http://ipDeLaPrise/chauffage/on'
+TAPO_OFF_URL = 'http://ipDeLaPrise/chauffage/off'
