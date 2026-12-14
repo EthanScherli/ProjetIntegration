@@ -35,6 +35,7 @@ capteur_lumiere = machine.ADC(LIGHT_SENSOR_PIN)
 capteur_dht = dht.DHT11(machine.Pin(DHT_PIN))
 
 mode_auto = True
+prise_tapo_allumee = None
 
 
 def normaliser_hhmm(valeur, defaut_hhmm):
@@ -162,6 +163,26 @@ def lire_dht():
         print("Erreur de lecture DHT11 (timeout). Vérifier le branchement de DATA.")
         return None, None
 
+def commander_prise_tapo(allumer):
+    global prise_tapo_allumee
+    if prise_tapo_allumee == allumer:
+        return
+
+    url = config.TAPO_ON_URL if allumer else config.TAPO_OFF_URL
+    res = None
+    try:
+        res = urequests.get(url)
+        if res.status_code == 200:
+            prise_tapo_allumee = allumer
+            print("Prise Tapo :", "ALLUMÉE" if allumer else "ÉTEINTE")
+        else:
+            print("Erreur HTTP serveur Tapo :", res.status_code)
+    except Exception as e:
+        print("Erreur communication Tapo :", e)
+    finally:
+        if res is not None:
+            res.close()
+            
 
 def envoyer_donnees_db(temp, hum, lum, alerte_msg, etat_lumiere, mode):
     try:
@@ -265,9 +286,11 @@ def main():
                 if CHAUFFAGE_ACTIF:
                     if temp < TEMP_IDEALE:
                         relais_chauffage.value(CHAUFFAGE_ON)
+                        commander_prise_tapo(True)
                         etat_chauffage = 1
                     else:
                         relais_chauffage.value(CHAUFFAGE_OFF)
+                        commander_prise_tapo(False)
 
                 if temp < TEMP_MIN:
                     alerte_actuelle = "Alerte FROID"
@@ -275,6 +298,7 @@ def main():
                     alerte_actuelle = "Alerte CHAUD"
             else:
                 relais_chauffage.value(CHAUFFAGE_OFF)
+                commander_prise_tapo(False)
 
             if alerte_actuelle == "Aucune":
                 if est_jour and lum_pourcentage < SEUIL_LUMINOSITE_PCT:
